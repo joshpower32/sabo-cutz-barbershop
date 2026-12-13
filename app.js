@@ -107,9 +107,9 @@ document.addEventListener("keydown", (e) => {
 // --- Renderers ---
 function renderCuts() {
   $("cutsGrid").innerHTML = CUTS.map((c, i) => `
-    <button class="cut-tile" data-i="${i}" aria-label="View ${esc(c.tag)} photo">
-      <img src="${esc(c.src)}" alt="${esc(c.tag)} by SaboCutz Studio" loading="lazy">
-      <span class="tag">${esc(c.tag)}</span>
+    <button type="button" class="cut-tile" data-i="${i}">
+      <span class="cut-frame"><img src="${esc(c.src)}" alt="" loading="lazy" width="225" height="376"></span>
+      <span class="tag">${esc(c.tag)}</span><span class="sr-only">: view larger photo</span>
     </button>`).join("");
   $("cutsGrid").querySelectorAll(".cut-tile").forEach((b) =>
     b.addEventListener("click", () => openLightbox(CUTS, +b.dataset.i)));
@@ -117,8 +117,9 @@ function renderCuts() {
 
 function renderShop() {
   $("shopGrid").innerHTML = SHOP.map((s, i) => `
-    <button class="shop-tile" data-i="${i}" aria-label="View photo: ${esc(s.alt)}">
-      <img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy">
+    <button type="button" class="shop-tile shop-${i + 1}" data-i="${i}">
+      <img src="${esc(s.src)}" alt="" width="225" height="161">
+      <span class="sr-only">View larger photo: ${esc(s.alt)}</span>
     </button>`).join("");
   $("shopGrid").querySelectorAll(".shop-tile").forEach((b) =>
     b.addEventListener("click", () => openLightbox(SHOP, +b.dataset.i)));
@@ -126,25 +127,24 @@ function renderShop() {
 
 function renderServices() {
   $("servicesGrid").innerHTML = SERVICES.map((s) => `
-    <div class="service-card">
-      <div class="service-top"><h3>${esc(s.name)}</h3>${s.price ? `<span class="price">${esc(s.price)}</span>` : ""}</div>
+    <li class="menu-item">
+      <div class="mi-top"><h3>${esc(s.name)}</h3><span class="mi-dots" aria-hidden="true"></span><span class="mi-price">${s.price ? esc(s.price) : "See Booksy"}</span></div>
       <p>${esc(s.desc)}</p>
-    </div>`).join("");
+    </li>`).join("");
 }
 
 function renderReviews() {
   document.querySelectorAll("[data-rating]").forEach((el) => {
-    el.innerHTML = `<span class="stars" aria-hidden="true">${STARS}</span> <strong>${esc(CONFIG.googleRating)}</strong> on Google · <strong>${esc(CONFIG.booksyRating)}</strong> on Booksy`;
+    el.innerHTML = `<span class="stars" aria-hidden="true">${STARS}</span> <span><strong>${esc(CONFIG.googleRating)}</strong> on Google · <strong>${esc(CONFIG.booksyRating)}</strong> on Booksy</span>`;
   });
   $("scoreRow").innerHTML = `
-    <div class="score"><strong>${esc(CONFIG.googleRating)}</strong><span class="stars">${STARS}</span><span>${CONFIG.googleCount} Google reviews</span></div>
-    <div class="score"><strong>${esc(CONFIG.booksyRating)}</strong><span class="stars">${STARS}</span><span>${CONFIG.booksyCount} Booksy reviews</span></div>
-    <div class="score"><strong>🏆</strong><span class="score-label">Best Barbershop</span><span>Hamilton Spectator readers</span></div>`;
+    <p class="score"><strong>${esc(CONFIG.googleRating)}</strong><span class="stars" aria-hidden="true">${STARS}</span><span>${CONFIG.googleCount} Google reviews<span class="sr-only">, rated ${esc(CONFIG.googleRating)} out of 5</span></span></p>
+    <p class="score"><strong>${esc(CONFIG.booksyRating)}</strong><span class="stars" aria-hidden="true">${STARS}</span><span>${CONFIG.booksyCount} Booksy reviews<span class="sr-only">, rated ${esc(CONFIG.booksyRating)} out of 5</span></span></p>
+    <p class="score score-award"><strong>#1</strong><span class="score-label">Best Barbershop</span><span>Hamilton Spectator readers</span></p>`;
   $("reviewsGrid").innerHTML = REVIEWS.map((r) => `
     <figure class="review-card">
-      <div class="stars" aria-label="5 stars">${STARS}</div>
-      <blockquote>“${esc(r)}”</blockquote>
-      <figcaption>Google review</figcaption>
+      <blockquote><p>${esc(r)}</p></blockquote>
+      <figcaption><span class="stars" aria-hidden="true">${STARS}</span> <span class="sr-only">5 stars, </span>Google review</figcaption>
     </figure>`).join("");
   $("reviewsLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery)}`;
 }
@@ -161,9 +161,9 @@ function renderContact() {
   $("callBtn").textContent = `Or call ${CONFIG.phone}`;
   $("callBtn").href = tel;
   $("socialLinks").innerHTML = SOCIAL.map((s) =>
-    `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} · ${esc(s.handle)}</a>`).join("");
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="sl-name">${esc(s.name)}</span> ${esc(s.handle)}<span class="sr-only"> (opens in a new tab)</span></a>`).join("");
   $("footerSocial").innerHTML = SOCIAL.map((s) =>
-    `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(" · ");
+    `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}<span class="sr-only"> (opens in a new tab)</span></a>`).join(" · ");
   document.querySelectorAll(".booksy-link").forEach((a) => (a.href = CONFIG.booksyUrl));
   $("year").textContent = new Date().getFullYear();
   if (!CONFIG.demoMode) $("demoRibbon").remove();
@@ -180,6 +180,13 @@ navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => 
   navLinks.classList.remove("open");
   navToggle.setAttribute("aria-expanded", "false");
 }));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && navLinks.classList.contains("open")) {
+    navLinks.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    navToggle.focus();
+  }
+});
 
 // --- Init ---
 renderCuts();

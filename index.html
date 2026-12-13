@@ -6,7 +6,7 @@
     <title>SaboCutz Studio — Barbershop on Hwy 8, Stoney Creek</title>
     <meta name="description" content="SaboCutz Studio, 1247 Highway 8, Unit G, Stoney Creek. Fades, custom cuts, curly hair, beard trims and kids cuts. Rated 4.9 on Google. Book online on Booksy or call (905) 643-4238.">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#0a1211">
+    <meta name="theme-color" content="#0b0f0e">
 
     <!-- Link preview (iMessage, Instagram DMs, Facebook, WhatsApp, etc.) -->
     <meta property="og:type" content="website">
@@ -20,7 +20,8 @@
     <meta property="og:image:alt" content="SaboCutz Studio concept website preview">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="preload" as="image" href="assets/interior-1.jpg">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton-latin-400-normal.woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="consent.css">
 </head>
@@ -36,139 +37,132 @@
         <div class="wrap nav">
             <a href="#top" class="brand">
                 <span class="brand-mark" aria-hidden="true">S</span>
-                <span class="brand-name">SaboCutz <span class="brand-sub">Studio</span></span>
+                <span class="brand-name">SaboCutz<span class="brand-sub"> Studio</span></span>
             </a>
-            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span aria-hidden="true"></span></button>
             <nav class="nav-links" id="navLinks" aria-label="Primary">
                 <a href="#gallery">Cuts</a>
-                <a href="#services">Services</a>
+                <a href="#services">Menu</a>
                 <a href="#shop">The Studio</a>
                 <a href="#reviews">Reviews</a>
                 <a href="#contact">Visit</a>
-                <a href="#" class="nav-cta booksy-link" target="_blank" rel="noopener">Book Now</a>
+                <a href="#" class="nav-cta booksy-link" target="_blank" rel="noopener">Book now<span class="sr-only"> on Booksy (opens in a new tab)</span></a>
             </nav>
         </div>
-        <div class="brand-line" aria-hidden="true"></div>
     </header>
 
     <main id="main" tabindex="-1">
 
     <!-- ===== Hero ===== -->
-    <section class="hero" id="hero">
-        <div class="hero-bg" aria-hidden="true"></div>
+    <section class="hero" id="hero" aria-labelledby="hero-h">
+        <svg class="hexlights" viewBox="0 0 400 300" aria-hidden="true" focusable="false"><defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M94.6,40.0 L94.6,80.0 L60.0,100.0 L25.4,80.0 L25.4,40.0 L60.0,20.0Z M163.9,40.0 L163.9,80.0 L129.3,100.0 L94.6,80.0 L94.6,40.0 L129.3,20.0Z M233.2,40.0 L233.2,80.0 L198.6,100.0 L163.9,80.0 L163.9,40.0 L198.6,20.0Z M302.5,40.0 L302.5,80.0 L267.8,100.0 L233.2,80.0 L233.2,40.0 L267.8,20.0Z M60.0,100.0 L60.0,140.0 L25.4,160.0 L-9.3,140.0 L-9.3,100.0 L25.4,80.0Z M129.3,100.0 L129.3,140.0 L94.6,160.0 L60.0,140.0 L60.0,100.0 L94.6,80.0Z M198.6,100.0 L198.6,140.0 L163.9,160.0 L129.3,140.0 L129.3,100.0 L163.9,80.0Z M267.8,100.0 L267.8,140.0 L233.2,160.0 L198.6,140.0 L198.6,100.0 L233.2,80.0Z M337.1,100.0 L337.1,140.0 L302.5,160.0 L267.8,140.0 L267.8,100.0 L302.5,80.0Z M94.6,160.0 L94.6,200.0 L60.0,220.0 L25.4,200.0 L25.4,160.0 L60.0,140.0Z M163.9,160.0 L163.9,200.0 L129.3,220.0 L94.6,200.0 L94.6,160.0 L129.3,140.0Z M233.2,160.0 L233.2,200.0 L198.6,220.0 L163.9,200.0 L163.9,160.0 L198.6,140.0Z M302.5,160.0 L302.5,200.0 L267.8,220.0 L233.2,200.0 L233.2,160.0 L267.8,140.0Z M129.3,220.0 L129.3,260.0 L94.6,280.0 L60.0,260.0 L60.0,220.0 L94.6,200.0Z M198.6,220.0 L198.6,260.0 L163.9,280.0 L129.3,260.0 L129.3,220.0 L163.9,200.0Z M267.8,220.0 L267.8,260.0 L233.2,280.0 L198.6,260.0 L198.6,220.0 L233.2,200.0Z" fill="none" stroke="#f4fff9" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/></svg>
         <div class="wrap hero-inner">
             <div class="hero-copy">
-                <p class="award-pill">🏆 Voted Best Barbershop · Hamilton Spectator readers</p>
-                <h1>Detailed cuts.<br>No rushing.<br><span class="hl">Ever.</span></h1>
-                <p class="lede">Fades, custom cuts and curly hair specialists on Highway 8 in Stoney Creek. Every cut gets the full hour it deserves.</p>
+                <p class="hero-kicker">Barbershop · 1247 Highway 8 · Stoney Creek</p>
+                <h1 id="hero-h"><span class="h1-line">Detailed cuts.</span> <span class="h1-line">No rushing.</span> <span class="h1-line h1-gold">Ever.</span></h1>
+                <p class="lede">Fades, custom cuts and curly hair, done properly. Every cut gets the full hour it deserves.</p>
                 <div class="hero-actions">
-                    <a class="btn btn-primary booksy-link" href="#" target="_blank" rel="noopener">Book on Booksy</a>
-                    <a class="btn btn-ghost" href="#gallery">See Our Work</a>
+                    <a class="btn btn-primary booksy-link" href="#" target="_blank" rel="noopener">Book on Booksy<span class="sr-only"> (opens in a new tab)</span></a>
+                    <a class="btn btn-line" href="#gallery">See the work</a>
                 </div>
                 <a class="rating-badge" href="#reviews" data-rating></a>
             </div>
-            <div class="hero-stack" aria-hidden="true">
-                <img src="assets/haircut-3.jpg" alt="" class="stack-back">
-                <img src="assets/haircut-1.jpg" alt="" class="stack-front">
+            <div class="hero-photos">
+                <figure class="snap snap-back"><img src="assets/haircut-3.jpg" alt="Skin fade with a shaped beard" width="225" height="376"></figure>
+                <figure class="snap snap-front"><img src="assets/haircut-1.jpg" alt="Clean mid fade from the side" width="225" height="376"></figure>
+                <p class="sticker"><span class="sticker-top">Voted</span><span class="sticker-big">Best Barbershop</span><span class="sticker-bot">Hamilton Spectator readers</span></p>
             </div>
         </div>
     </section>
 
+    <!-- ===== Strip ===== -->
+    <div class="strip-clip" aria-hidden="true">
+    <div class="strip">
+        <p>Fades <i>✦</i> Tapers <i>✦</i> Curly hair <i>✦</i> Custom cuts <i>✦</i> Beard trims <i>✦</i> Scissor work <i>✦</i> Kids' cuts <i>✦</i> Fades <i>✦</i> Tapers <i>✦</i> Curly hair</p>
+    </div>
+    </div>
+
     <!-- ===== Gallery ===== -->
-    <section id="gallery" class="section">
+    <section id="gallery" class="section" aria-labelledby="gallery-h">
         <div class="wrap">
-            <div class="section-head">
-                <p class="eyebrow">Fresh out the chair</p>
-                <h2>Recent Cuts</h2>
-                <p>Real work from the SaboCutz chairs. Tap any photo to see it bigger.</p>
+            <div class="split-head">
+                <h2 id="gallery-h"><span class="num" aria-hidden="true">01</span>Fresh out<br>the chair</h2>
+                <p>Real work from the SaboCutz chairs. Select any cut to see it bigger.</p>
             </div>
             <div class="cuts-grid" id="cutsGrid"></div>
         </div>
     </section>
 
     <!-- ===== Services ===== -->
-    <section id="services" class="section section-dark">
+    <section id="services" class="section section-menu" aria-labelledby="services-h">
         <div class="wrap">
-            <div class="section-head">
-                <p class="eyebrow">Menu</p>
-                <h2>Services</h2>
-                <p>Every service is booked and priced on Booksy, so you always know what you're paying before you sit down.</p>
+            <div class="menu-board">
+                <div class="menu-head">
+                    <h2 id="services-h"><span class="num" aria-hidden="true">02</span>The menu</h2>
+                    <p>Every service is booked and priced on Booksy, so you know exactly what you're paying before you sit down.</p>
+                </div>
+                <ul class="menu-list" id="servicesGrid"></ul>
+                <p class="menu-foot"><a class="booksy-link" href="#" target="_blank" rel="noopener">Full menu &amp; prices on Booksy<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">→</span></a></p>
             </div>
-            <div class="services-grid" id="servicesGrid"></div>
-            <p class="services-note"><a class="booksy-link" href="#" target="_blank" rel="noopener">See full menu &amp; prices on Booksy →</a></p>
         </div>
     </section>
 
     <!-- ===== The Studio ===== -->
-    <section id="shop" class="section">
-        <div class="wrap">
-            <div class="section-head">
-                <p class="eyebrow">Step inside</p>
-                <h2>The Studio</h2>
-                <p>Hex-light ceilings, a living moss wall and a lounge worth showing up early for.</p>
+    <section id="shop" class="section section-studio" aria-labelledby="shop-h">
+        <div class="wrap studio-wrap">
+            <div class="studio-copy">
+                <h2 id="shop-h"><span class="num" aria-hidden="true">03</span>Step inside<br>the studio</h2>
+                <p>Hex-light ceilings, a living moss wall and a lounge worth showing up early for. Grab a seat, put the game on, and take your time.</p>
             </div>
             <div class="studio-grid" id="shopGrid"></div>
         </div>
     </section>
 
     <!-- ===== Reviews ===== -->
-    <section id="reviews" class="section section-dark">
+    <section id="reviews" class="section section-reviews" aria-labelledby="reviews-h">
         <div class="wrap">
-            <div class="section-head">
-                <p class="eyebrow">What clients say</p>
-                <h2>Hamilton's Favourite Chair</h2>
-            </div>
+            <h2 id="reviews-h" class="reviews-title"><span class="num" aria-hidden="true">04</span>Hamilton's favourite chair</h2>
             <div class="score-row" id="scoreRow"></div>
             <div class="reviews-grid" id="reviewsGrid"></div>
-            <p class="reviews-more"><a id="reviewsLink" href="#" target="_blank" rel="noopener">Read all reviews on Google →</a></p>
+            <p class="reviews-more"><a id="reviewsLink" href="#" target="_blank" rel="noopener">Read all reviews on Google<span class="sr-only"> (opens in a new tab)</span> <span aria-hidden="true">→</span></a></p>
         </div>
     </section>
 
     <!-- ===== Booking ===== -->
-    <section id="booking" class="section section-tint">
-        <div class="wrap">
-            <div class="book-panel">
-                <div>
-                    <p class="eyebrow">Skip the wait</p>
-                    <h2>Book Your Chair</h2>
-                    <p>See open times, pick your barber and lock in your spot online 24/7. No calls, no waiting around.</p>
-                </div>
+    <section id="booking" class="book-band" aria-labelledby="book-h">
+        <div class="wrap book-inner">
+            <h2 id="book-h">Book your chair</h2>
+            <div class="book-side">
+                <p>Pick your barber and your time online, 24/7. No calls, no waiting around.</p>
                 <div class="book-actions">
-                    <a class="btn btn-primary btn-lg booksy-link" href="#" target="_blank" rel="noopener">Book on Booksy</a>
-                    <a class="btn btn-ghost" id="callBtn" href="#">Or call</a>
+                    <a class="btn btn-dark booksy-link" href="#" target="_blank" rel="noopener">Book on Booksy<span class="sr-only"> (opens in a new tab)</span></a>
+                    <a class="btn btn-dark-line" id="callBtn" href="#">Or call</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ===== Visit / Contact ===== -->
-    <section id="contact" class="section">
+    <section id="contact" class="section" aria-labelledby="contact-h">
         <div class="wrap">
-            <div class="section-head">
-                <p class="eyebrow">Come through</p>
-                <h2>Visit the Studio</h2>
-            </div>
+            <h2 id="contact-h" class="visit-title"><span class="num" aria-hidden="true">05</span>Come through</h2>
             <div class="visit-grid">
-                <div class="visit-col">
-                    <div class="visit-photo">
-                        <img src="assets/exterior-1.jpg" alt="SaboCutz Studio storefront on Highway 8">
-                    </div>
-                    <div class="contact-card">
-                        <h3>Location</h3>
-                        <p id="addressText"></p>
-                        <a class="btn btn-ghost btn-sm" id="mapsLink" href="#" target="_blank" rel="noopener">Get Directions</a>
+                <div class="visit-where">
+                    <figure class="snap snap-wide"><img src="assets/exterior-1.jpg" alt="SaboCutz Studio storefront on Highway 8, with the gold logo in the window" width="225" height="161"></figure>
+                    <div class="visit-block">
+                        <h3>Find us</h3>
+                        <p class="addr" id="addressText"></p>
+                        <a class="btn btn-line btn-sm" id="mapsLink" href="#" target="_blank" rel="noopener">Get directions<span class="sr-only"> in Google Maps (opens in a new tab)</span></a>
                     </div>
                 </div>
-                <div class="visit-col">
-                    <div class="contact-card">
-                        <h3>Hours</h3>
-                        <ul class="hours" id="hoursList"></ul>
-                    </div>
-                    <div class="contact-card">
-                        <h3>Contact</h3>
-                        <p><a id="phoneLink" class="phone-big" href="#"></a></p>
-                        <div class="social-links" id="socialLinks"></div>
-                    </div>
+                <div class="visit-block hours-board">
+                    <h3>Hours</h3>
+                    <ul class="hours" id="hoursList"></ul>
+                </div>
+                <div class="visit-block">
+                    <h3>Call or follow</h3>
+                    <p><a id="phoneLink" class="phone-big" href="#"></a></p>
+                    <div class="social-links" id="socialLinks"></div>
                 </div>
             </div>
         </div>
@@ -178,22 +172,21 @@
 
     <!-- ===== Footer ===== -->
     <footer class="footer">
-        <div class="brand-line" aria-hidden="true"></div>
+        <p class="footer-word" aria-hidden="true">SaboCutz</p>
         <div class="wrap footer-content">
             <p>&copy; <span id="year"></span> SaboCutz Studio · 1247 Highway 8, Unit G, Stoney Creek, ON</p>
             <p class="footer-social" id="footerSocial"></p>
             <p class="footer-credits">Website by <strong>PowerStudio</strong></p>
         </div>
-    
         <nav class="ps-legal" aria-label="Legal"><div class="wrap"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="booking-policy.html">Booking & cancellations</a></li><li><a href="accessibility.html">Accessibility</a></li><li><button type="button" data-cc-open>Cookie settings</button></li></ul></div></nav>
     </footer>
 
     <!-- ===== Lightbox ===== -->
-    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer" data-ps-dialog>
-        <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
-        <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">❮</button>
+    <div class="lightbox" id="lightbox" hidden aria-label="Photo viewer" data-ps-dialog>
+        <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close photo"><span aria-hidden="true">✕</span></button>
+        <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo"><span aria-hidden="true">❮</span></button>
         <img id="lbImg" src="" alt="">
-        <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">❯</button>
+        <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next photo"><span aria-hidden="true">❯</span></button>
     </div>
 
     <script src="app.js"></script>
